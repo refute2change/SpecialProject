@@ -1,87 +1,44 @@
-# Welcome to React Router!
+# SpecialProject - Split Architecture
 
-A modern, production-ready template for building full-stack React applications using React Router.
+This project is split into two independent applications:
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## 📱 Client (`/`)
+React Router web application running on `http://localhost:5173`
 
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
-
+**Start client:**
 ```bash
 npm install
+npm run dev
 ```
 
-### Development
+## 🖥️ Server (`/server`)
+Node.js/Express Socket.io server running on `http://localhost:3000`
 
-Start the development server with HMR:
+**Start server:**
+```bash
+cd server
+npm install
+npm run dev
+```
 
+This `server/` folder is prepared to be split into its own branch or repository. See `server/README.md` for detailed extraction commands and notes.
+
+## Architecture
+- **Client**: React Router app that connects to the Socket.io server
+- **Server**: Express + Socket.io for receiving signals from the client and logging them to terminal
+
+When you click the button in the client, it sends a signal to the server which logs it to the terminal.
+
+## Running Both Together
+
+**Terminal 1 - Client:**
 ```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
-
+**Terminal 2 - Server:**
 ```bash
-npm run build
+cd server && npm run dev
 ```
 
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Both will run simultaneously, and the client will communicate with the server via Socket.io.
